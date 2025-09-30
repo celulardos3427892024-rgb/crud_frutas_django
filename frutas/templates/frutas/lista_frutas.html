@@ -1,0 +1,56 @@
+{% extends 'frutas/base.html' %}
+
+{% block title %}Lista de Frutas - CRUD{% endblock %}
+
+{% block content %}
+<div class="top-actions">
+    <h2>📋 Lista de Frutas</h2>
+    <a href="{% url 'crear_fruta' %}" class="btn btn-primary">➕ Agregar Nueva Fruta</a>
+</div>
+
+{% if frutas %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Color</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Descripción</th>
+            <th>Fecha de Registro</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fruta in frutas %}
+        <tr>
+            <td>{{ fruta.id }}</td>
+            <td><strong>{{ fruta.nombre }}</strong></td>
+            <td>{{ fruta.color }}</td>
+            <td>${{ fruta.precio }}</td>
+            <td>{{ fruta.cantidad }} unidades</td>
+            <td>{{ fruta.descripcion|truncatewords:10|default:"Sin descripción" }}</td>
+            <td>{{ fruta.fecha_registro|date:"d/m/Y H:i" }}</td>
+            <td>
+                <div class="actions">
+                    <a href="{% url 'editar_fruta' fruta.id %}" class="btn btn-success">✏️ Editar</a>
+                    <a href="{% url 'eliminar_fruta' fruta.id %}" class="btn btn-danger">🗑️ Eliminar</a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+    </svg>
+    <h3>No hay frutas registradas</h3>
+    <p>Comienza agregando tu primera fruta al inventario</p>
+    <br>
+    <a href="{% url 'crear_fruta' %}" class="btn btn-primary">➕ Agregar Primera Fruta</a>
+</div>
+{% endif %}
+{% endblock %}

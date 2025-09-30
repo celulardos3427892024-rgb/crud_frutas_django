@@ -1,0 +1,44 @@
+{% extends 'frutas/base.html' %}
+
+{% block title %}Editar Fruta - CRUD{% endblock %}
+
+{% block content %}
+<div class="top-actions">
+    <h2>✏️ Editar Fruta: {{ fruta.nombre }}</h2>
+    <a href="{% url 'lista_frutas' %}" class="btn btn-secondary">← Volver a la Lista</a>
+</div>
+
+<form method="POST" action="{% url 'editar_fruta' fruta.id %}">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="nombre">Nombre de la Fruta *</label>
+        <input type="text" id="nombre" name="nombre" value="{{ fruta.nombre }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="color">Color *</label>
+        <input type="text" id="color" name="color" value="{{ fruta.color }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="precio">Precio ($) *</label>
+        <input type="number" id="precio" name="precio" step="0.01" min="0" value="{{ fruta.precio }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="cantidad">Cantidad en Stock *</label>
+        <input type="number" id="cantidad" name="cantidad" min="0" value="{{ fruta.cantidad }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion">{{ fruta.descripcion }}</textarea>
+    </div>
+    
+    <div class="actions">
+        <button type="submit" class="btn btn-success">💾 Actualizar Fruta</button>
+        <a href="{% url 'lista_frutas' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock %}
